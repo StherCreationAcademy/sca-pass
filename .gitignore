@@ -21,3 +21,29 @@
 # Local runtime artifacts
 /sca-pass-restored/sca-pass/**/*.log
 .DS_Store
+
+# Local Codespaces workspace
+/.vscode/
+/main.py
+/qr_token_temp.txt
+
+# Legacy application - retained locally
+/sca-app/
+
+# Historical diagnostics and patch scripts - retained locally
+/sca-pass-restored/sca-pass/sca_pass_*.py
+/sca-pass-restored/sca-pass/sca_patch_participant_status*
+
+# Local test images
+/sca_pass_real_test.png
+/sca_pass_test.png
+
+# Historical frontend copies - retained locally
+/sca-pass-restored/sca-pass/app/static/index_backup.html
+/sca-pass-restored/sca-pass/app/static/index_before_download_print.html
+/sca-pass-restored/sca-pass/app/static/index_before_download_print_v2.html
+/sca-pass-restored/sca-pass/app/static/index_sca_pass_paiements.html
+/sca-pass-restored/sca-pass/app/static/sca_logo_original_backup.png
+
+# Archived root-level patch scripts
+/sca-pass-restored/sca_pass_*.py
