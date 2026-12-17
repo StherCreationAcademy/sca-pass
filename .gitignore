@@ -1,0 +1,23 @@
+# SCA PASS secrets and runtime data
+/sca-pass-restored/sca-pass/.env
+/sca-pass-restored/sca-pass/.env.*
+!/sca-pass-restored/sca-pass/.env.example
+/sca-pass-restored/sca-pass/backups/
+/sca-pass-restored/sca-pass/*.db
+/sca-pass-restored/sca-pass/**/*.db
+
+# Python cache and virtual environments
+/sca-pass-restored/sca-pass/**/__pycache__/
+*.py[cod]
+/sca-pass-restored/sca-pass/.venv/
+/sca-pass-restored/sca-pass/venv/
+
+# Temporary and backup files
+/sca-pass-restored/sca-pass/**/*.backup*
+/sca-pass-restored/sca-pass/**/*.bak
+/sca-pass-restored/sca-pass/**/*.before-*
+/sca-pass-restored/sca-pass/**/*.old
+
+# Local runtime artifacts
+/sca-pass-restored/sca-pass/**/*.log
+.DS_Store

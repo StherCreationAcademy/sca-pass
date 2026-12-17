@@ -1,0 +1,1113 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SCA PASS</title><style>
+:root{--navy:#14213d;--orange:#f28c28;--bg:#f5f7fb;--card:#fff;--muted:#687386;--ok:#198754;--danger:#c0392b}*{box-sizing:border-box}body{margin:0;font-family:Inter,Arial,sans-serif;background:var(--bg);color:#182033}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.hidden{display:none!important}.login{min-height:100vh;display:grid;place-items:center;padding:20px}.login-card{background:white;width:min(420px,100%);padding:32px;border-radius:20px;box-shadow:0 12px 40px #14213d20}.brand{font-weight:800;color:var(--navy);font-size:26px}.brand span{color:var(--orange)}label{display:block;margin:14px 0 6px;font-weight:650;font-size:14px}input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d7dce5;border-radius:10px;background:#fff}.btn{padding:11px 15px;border-radius:10px;font-weight:700}.primary{background:var(--navy);color:#fff}.accent{background:var(--orange);color:#fff}.ghost{background:#eef1f6;color:var(--navy)}.danger{background:#fdecea;color:var(--danger)}.app{display:flex;min-height:100vh}.side{width:240px;background:var(--navy);color:#fff;padding:20px;position:fixed;inset:0 auto 0 0}.side .brand{color:white;margin:8px 8px 25px}.nav button{display:block;width:100%;text-align:left;background:transparent;color:#dce4f5;padding:12px;border-radius:9px;margin:4px 0}.nav button.active,.nav button:hover{background:#ffffff18;color:white}.main{margin-left:240px;width:calc(100% - 240px);padding:28px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.card{background:var(--card);border-radius:16px;padding:18px;box-shadow:0 5px 20px #14213d0b}.kpi b{font-size:30px;display:block;margin-top:8px}.muted{color:var(--muted);font-size:13px}.section{margin-top:20px}.toolbar{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-bottom:14px}.toolbar .actions{display:flex;gap:8px}.table-wrap{overflow:auto;background:white;border-radius:15px}.table{width:100%;border-collapse:collapse;min-width:700px}.table th,.table td{padding:12px;border-bottom:1px solid #edf0f4;text-align:left;font-size:14px}.badge{display:inline-block;padding:5px 8px;border-radius:999px;font-size:12px;font-weight:700;background:#eef1f6}.badge.ok{background:#e8f6ee;color:var(--ok)}.badge.warn{background:#fff3df;color:#a56300}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.modal{position:fixed;inset:0;background:#0b122080;display:grid;place-items:center;padding:20px;z-index:20}.modal-card{background:#fff;border-radius:18px;padding:22px;width:min(650px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.toast{position:fixed;right:20px;bottom:20px;background:#D97706;color:#fff;padding:12px 16px;border-radius:10px;z-index:50}.pass{display:grid;grid-template-columns:minmax(0,1fr) 180px;gap:12px;align-items:center;border:2px solid #eef1f6;border-radius:18px;padding:20px;box-sizing:border-box}.pass img{width:180px}.check-card{text-align:center;padding:35px}.scanner-input{font-size:20px;text-align:center;letter-spacing:1px}.success{color:var(--ok);font-size:24px;font-weight:800}@media(max-width:900px){.side{width:70px;padding:10px}.side .brand{font-size:0}.side .brand:after{content:'SCA';font-size:20px}.nav button{font-size:0;text-align:center}.nav button:before{content:'•';font-size:22px}.main{margin-left:70px;width:calc(100% - 70px);padding:16px}.grid{grid-template-columns:1fr 1fr}}@media(max-width:600px){.grid,.form-grid{grid-template-columns:1fr}.main{padding:12px}.top{align-items:flex-start;gap:10px;flex-direction:column}.pass{grid-template-columns:1fr}.pass img{margin:auto}}
+
+.btn-payment{background:var(--orange);color:var(--navy)}
+.btn-pass{background:var(--navy);color:#fff}
+
+
+.btn-payment {
+  background: #168A55;
+  color: #ffffff;
+}
+.btn-payment:hover {
+  background: #117347;
+}
+.btn-pass {
+  background: #14213d;
+  color: #ffffff;
+}
+
+
+/* SCA PASS LAYOUT RESTORE */
+@media(max-width:900px){
+  .app{
+    zoom:0.6667!important;
+    width:150%!important;
+    height:150vh!important;
+    min-height:150vh!important;
+  }
+
+  .side{width:180px!important;padding:20px!important}
+  .side .brand{font-size:18px!important}
+  .side .brand:after{content:none!important}
+  .nav button{font-size:13px!important;text-align:left!important}
+  .nav button:before{content:none!important}
+  .main{margin-left:180px!important;width:calc(100% - 180px)!important;padding:12px!important}
+  .grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:12px!important}
+  .main h1{font-size:24px!important;line-height:1.2!important}
+  .grid>.card{padding:12px!important;font-size:13px!important}
+}
+
+/* SCA PASS - Participant communication */
+.participant-contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+.participant-contact-actions .btn {
+    padding: 8px 10px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+.btn-contact-wa {
+    background: #168A55;
+    color: #fff;
+    border: 0;
+}
+.btn-contact-mail {
+    background: #2563A6;
+    color: #fff;
+    border: 0;
+}
+.btn-contact-call {
+    background: #475569;
+    color: #fff;
+    border: 0;
+}
+.participant-contact-actions .btn:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+</style></head><body>
+<div id="login" class="login"><div class="login-card"><div class="brand">SCA <span>PASS</span></div><p class="muted">Système de Gestion des Participants & Accès</p><form id="loginForm"><label>Email</label><input id="email" required><label>Mot de passe</label><input id="password" type="password" required><button class="btn primary" style="width:100%;margin-top:18px">Se connecter</button></form></div></div>
+<div id="app" class="app hidden"><aside class="side"><div class="brand">SCA <span>PASS</span></div><div class="nav"><button data-page="dashboard">Dashboard</button><button data-page="participants">Participants</button><button data-page="formations">Formations</button><button data-page="sessions">Sessions</button><button data-page="inscriptions">Inscriptions</button><button data-page="checkin">Check-in</button><button data-page="attendances">Présences</button><button data-page="users" id="usersNav" class="hidden">Utilisateurs</button><button data-page="reports" id="reportsNav" class="hidden">Rapports financiers</button></div><button id="logout" class="btn ghost" style="width:100%;margin-top:20px">Déconnexion</button></aside><main class="main"><div id="content"></div></main></div><div id="modal" class="modal hidden"></div><div id="toast" class="toast hidden"></div>
+<script src="/static/html-to-image.js"></script>
+<script>
+let token=localStorage.getItem('sca_token'), role='', page='dashboard', cache={};
+function getCurrentRole(){
+ try{
+  if(!token)return '';
+  let p=token.split('.')[1].replace(/-/g,'+').replace(/_/g,'/');
+  p+='='.repeat((4-p.length%4)%4);
+  return JSON.parse(atob(p)).role||'';
+ }catch(e){return ''}
+}
+role=getCurrentRole();
+const $=s=>document.querySelector(s); const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+async function api(path,opt={}){/* SCA_PASS_API_DIAGNOSTIC_V1 */opt.headers={'Content-Type':'application/json',...(opt.headers||{}),...(token?{Authorization:'Bearer '+token}:{})};let r;try{r=await fetch('/api/v1'+path,opt)}catch(e){throw new Error('NETWORK '+path+': '+(e&&e.message?e.message:String(e)))}let raw=await r.text();let j={};try{j=raw?JSON.parse(raw):{}}catch(_){j={raw:raw}}if(!r.ok){let detail=j.detail??j.error?.message??j.error??j.message??j.raw??raw??'(empty response)';throw new Error('HTTP '+r.status+' '+path+': '+String(detail).slice(0,600))}if(j&&j.success===false){let detail=j.detail??j.error?.message??j.error??j.message??'success=false';throw new Error('API '+r.status+' '+path+': '+String(detail).slice(0,600))}return j.data??j}
+function toast(t){
+const messages={
+'ALREADY_CHECKED_IN':'Présence déjà enregistrée ! Ce participant est déjà marqué présent pour cette session.',
+  'INVALID_QR':'QR code invalide ou inconnu.',
+};
+$('#toast').textContent=messages[t]||t;
+$('#toast').classList.remove('hidden');
+setTimeout(()=>$('#toast').classList.add('hidden'),8000)
+}
+function showModal(html){$('#modal').innerHTML='<div class="modal-card">'+html+'</div>';$('#modal').classList.remove('hidden')};function closeModal(){$('#modal').classList.add('hidden')}
+$('#loginForm').onsubmit=async e=>{e.preventDefault();try{let d=await api('/auth/login',{method:'POST',body:JSON.stringify({email:$('#email').value,password:$('#password').value})});token=d.access_token;localStorage.setItem('sca_token',token);role=getCurrentRole();boot()}catch(e){toast(e.message)}};
+$('#logout').onclick=()=>{localStorage.removeItem('sca_token');role='';location.reload()};document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{page=b.dataset.page;render()});
+async function boot(){if(!token)return;$('#login').classList.add('hidden');$('#app').classList.remove('hidden');render();syncUsersNav()}
+function header(title,sub=''){return `<div class="top"><div><h1 style="margin:0">${title}</h1><div class="muted">${sub}</div></div></div>`}
+
+async function usersPage(){
+  const rows = await api('/users');
+  const body = rows.map(u => {
+    const active = u.status === 'ACTIVE';
+    return `<tr>
+      <td>${esc(u.full_name)}</td>
+      <td>${esc(u.email)}</td>
+      <td>${esc(u.role)}</td>
+      <td><span class="badge ${active?'ok':'warn'}">${active?'ACTIF':'INACTIF'}</span></td>
+      <td>${u.last_login_at?esc(String(u.last_login_at).replace('T',' ').slice(0,16)):'—'}</td>
+      <td><div class="actions">
+        <button class="btn ghost" onclick="editScaUser(${Number(u.id)})">Modifier</button>
+        <button class="btn ghost" onclick="resetScaUserPassword(${Number(u.id)})">Mot de passe</button>
+        <button class="btn ${active?'danger':'primary'}"
+          onclick="setScaUserStatus(${Number(u.id)},'${active?'INACTIVE':'ACTIVE'}')">
+          ${active?'Désactiver':'Activer'}
+        </button>
+      </div></td>
+    </tr>`;
+  }).join('');
+
+  $('#content').innerHTML = header('Utilisateurs','Gestion des comptes et des rôles')
+    + `<div class="toolbar users-toolbar" style="display:flex!important;flex-wrap:wrap!important;justify-content:space-between!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;margin:12px 0 14px!important;">
+      <span>${rows.length} compte(s)</span>
+      <button type="button" class="btn primary users-create-btn" style="display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center!important;justify-content:center!important;position:relative!important;z-index:10!important;background:#14213d!important;color:#fff!important;border:0!important;padding:11px 15px!important;border-radius:10px!important;min-height:42px!important;white-space:nowrap!important;flex:0 0 auto!important;" onclick="newScaUser()">+ Nouvel utilisateur</button>
+    </div>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Nom complet</th><th>Email</th><th>Rôle</th>
+      <th>Statut</th><th>Dernière connexion</th><th>Actions</th></tr></thead>
+      <tbody>${body || '<tr><td colspan="6">Aucun utilisateur</td></tr>'}</tbody>
+    </table></div>`;
+}
+
+function openScaUserForm(user=null){
+  const editing = !!user;
+  showModal(`<div class="modal-head">
+    <h2>${editing?'Modifier un utilisateur':'Créer un utilisateur'}</h2>
+    <button type="button" class="btn ghost" onclick="closeModal()">×</button>
+    </div>
+    <form id="scaUserForm">
+      <div class="form-grid">
+        <label>Nom complet
+          <input id="scaUserName" required value="${esc(user?.full_name||'')}">
+        </label>
+        <label>Email
+          <input id="scaUserEmail" type="email" required value="${esc(user?.email||'')}">
+        </label>
+        <label>Rôle
+          <select id="scaUserRole">
+            <option value="ADMIN" ${user?.role==='ADMIN'?'selected':''}>ADMIN</option>
+            <option value="ACCUEIL" ${user?.role==='ACCUEIL'?'selected':''}>ACCUEIL</option>
+            <option value="FORMATEUR" ${user?.role==='FORMATEUR'?'selected':''}>FORMATEUR</option>
+          </select>
+        </label>
+        ${editing?'':`<label>Mot de passe initial (12 caractères minimum)
+          <input id="scaUserPassword" type="password" minlength="12" required>
+        </label>`}
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button type="button" class="btn ghost" onclick="closeModal()">Annuler</button>
+        <button type="submit" class="btn primary">${editing?'Enregistrer':'Créer le compte'}</button>
+      </div>
+    </form>`);
+
+  $('#scaUserForm').onsubmit = async e => {
+    e.preventDefault();
+    const payload = {
+      full_name:$('#scaUserName').value.trim(),
+      email:$('#scaUserEmail').value.trim(),
+      role:$('#scaUserRole').value
+    };
+    if(!payload.full_name || !payload.email){
+      toast('Veuillez remplir les champs obligatoires.');
+      return;
+    }
+    if(!editing){
+      payload.password=$('#scaUserPassword').value;
+      if(payload.password.length<12){
+        toast('12 caractères minimum.');
+        return;
+      }
+    }
+    try{
+      await api(editing?`/users/${user.id}`:'/users',{
+        method:editing?'PUT':'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(payload)
+      });
+      closeModal();
+      toast(editing?'Utilisateur modifié':'Compte créé');
+      await usersPage();
+    }catch(err){toast(err.message);}
+  };
+}
+
+function newScaUser(){openScaUserForm();}
+
+async function editScaUser(id){
+  try{
+    const rows=await api('/users');
+    const user=rows.find(x=>Number(x.id)===Number(id));
+    if(!user)throw new Error('Utilisateur introuvable');
+    openScaUserForm(user);
+  }catch(err){toast(err.message);}
+}
+
+async function setScaUserStatus(id,status){
+  if(!confirm('Confirmer le changement de statut ?'))return;
+  try{
+    await api(`/users/${id}/status`,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({status})
+    });
+    toast('Statut modifié');
+    await usersPage();
+  }catch(err){toast(err.message);}
+}
+
+function resetScaUserPassword(id){
+  showModal(`<div class="modal-head">
+    <h2>Réinitialiser le mot de passe</h2>
+    <button type="button" class="btn ghost" onclick="closeModal()">×</button>
+    </div>
+    <form id="scaPasswordForm">
+      <label>Nouveau mot de passe (12 caractères minimum)
+        <input id="scaNewPassword" type="password" minlength="12" required>
+      </label>
+      <div class="actions" style="margin-top:16px">
+        <button type="button" class="btn ghost" onclick="closeModal()">Annuler</button>
+        <button type="submit" class="btn primary">Réinitialiser</button>
+      </div>
+    </form>`);
+  $('#scaPasswordForm').onsubmit=async e=>{
+    e.preventDefault();
+    const password=$('#scaNewPassword').value;
+    if(password.length<12){toast('12 caractères minimum.');return;}
+    try{
+      await api(`/users/${id}/password`,{
+        method:'PATCH',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({password})
+      });
+      closeModal();
+      toast('Mot de passe réinitialisé');
+    }catch(err){toast(err.message);}
+  };
+}
+
+async function syncUsersNav(){
+ const nav=$('#usersNav');
+ const reports=$('#reportsNav');
+ if(!token){
+   if(nav)nav.classList.add('hidden');
+   if(reports)reports.classList.add('hidden');
+   return;
+ }
+ try{
+   await api('/users');
+   if(nav)nav.classList.remove('hidden');
+   if(reports)reports.classList.remove('hidden');
+ }catch(err){
+   if(nav)nav.classList.add('hidden');
+   if(reports)reports.classList.add('hidden');
+   if(page==='users'||page==='reports'){
+     page='dashboard';
+     render();
+   }
+ }
+}
+/* SCA_PASS_RENDER_ERROR_DIAGNOSTIC_V1 */
+async function render() {
+  document.querySelectorAll('.nav button').forEach(b =>
+    b.classList.toggle('active', b.dataset.page === page)
+  );
+  try {
+    if (page === 'dashboard') return await dashboard();
+    if (page === 'participants') return await participants();
+    if (page === 'formations') return await formations();
+    if (page === 'sessions') return await sessions();
+    if (page === 'inscriptions') return await inscriptions();
+    if (page === 'checkin') return await checkin();
+    if (page === 'users') return await usersPage();
+    if (page === 'reports') return await reportsPage();
+    if (page === 'attendances') return await attendances();
+  } catch (e) {
+    console.error('SCA PASS page render failed:', page, e);
+    const message = e && e.message ? e.message : 'Erreur inconnue pendant le chargement de la page.';
+    toast(message);
+    const content = document.querySelector('#content');
+    if (content) content.innerHTML = '<div class="card"><h3>Erreur de chargement</h3><p>' + esc(message) + '</p><small>Page : ' + esc(page) + '</small></div>';
+  }
+}
+async function dashboard(){try{let r=await api('/dashboard');$('#content').innerHTML=header('Dashboard','Vue d’ensemble de SCA PASS')+'<div class="grid"><div class="card">Participants <b>'+r.participants+'</b></div><div class="card">Formations <b>'+r.formations+'</b></div><div class="card">Sessions <b>'+r.sessions+'</b></div><div class="card">Présences <b>'+r.present+'</b></div></div>';}catch(e){$('#content').innerHTML='<h3>Erreur Dashboard</h3><p>'+e.message+'</p>';}}
+
+function scaContactDigits(value) {
+    let digits = String(value || '').replace(/\D/g, '');
+    if (digits.startsWith('00')) digits = digits.slice(2);
+    if (digits.length === 8) digits = '509' + digits;
+    return digits;
+}
+
+function contactParticipant(id, channel) {
+    const p = (cache.participants || [])
+        .find(item => Number(item.id) === Number(id));
+
+    if (!p) {
+        toast('Participant introuvable.');
+        return;
+    }
+
+    const name = [p.first_name, p.last_name]
+        .filter(Boolean).join(' ') || 'Participant';
+
+    const message = `Bonjour ${name},
+
+Nous vous contactons de la part de Sther Création Academy concernant votre participation à notre formation.
+
+Nous restons à votre disposition pour toute information complémentaire.
+
+Cordialement,
+Sther Création Academy`;
+
+    if (channel === 'whatsapp') {
+        let number = scaContactDigits(p.whatsapp);
+
+        if (number.length < 8 || number.length > 15) {
+            number = scaContactDigits(p.phone);
+        }
+
+        if (number.length < 8 || number.length > 15) {
+            toast('Numéro WhatsApp indisponible.');
+            return;
+        }
+
+        window.open(
+            'https://wa.me/' + number + '?text=' +
+            encodeURIComponent(message),
+            '_blank'
+        );
+        return;
+    }
+
+    if (channel === 'email') {
+        const email = String(p.email || '').trim();
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            toast('Adresse e-mail invalide.');
+            return;
+        }
+
+        const subject =
+            'Sther Création Academy - Suivi de votre participation';
+
+        window.location.href = 'mailto:' +
+            encodeURIComponent(email) +
+            '?subject=' + encodeURIComponent(subject) +
+            '&body=' + encodeURIComponent(message);
+        return;
+    }
+
+    if (channel === 'call') {
+        const number = scaContactDigits(p.phone);
+
+        if (number.length < 8 || number.length > 15) {
+            toast('Numéro de téléphone indisponible.');
+            return;
+        }
+
+        window.location.href = 'tel:+' + number;
+    }
+}
+
+async function participants(){let rows=await api('/participants');cache.participants=rows;$('#content').innerHTML=header('Participants','Gestion des profils participants')+`<div class="toolbar"><input id="ps" placeholder="Rechercher nom, téléphone ou code…" oninput="filterP()"><div class="actions"><button class="btn primary" onclick="newParticipant()">+ Participant</button></div></div><div class="table-wrap"><table class="table"><tr><th>Code</th><th>Nom</th><th>Téléphone</th><th>Email</th><th>Commune</th><th>Contact</th>${role==='ADMIN'?'<th>Action</th>':''}</tr>${rows.map(r=>`<tr><td>${esc(r.participant_code)}</td><td>${esc(r.first_name+' '+r.last_name)}</td><td>${esc(r.phone)}</td><td>${esc(r.email)}</td><td>${esc(r.commune)}</td><td><div class="participant-contact-actions">
+<button class="btn btn-contact-wa" onclick="contactParticipant(${Number(r.id)},'whatsapp')" ${String(r.whatsapp||r.phone||'').trim()?'':'disabled'}>WhatsApp</button>
+<button class="btn btn-contact-mail" onclick="contactParticipant(${Number(r.id)},'email')" ${String(r.email||'').trim()?'':'disabled'}>E-mail</button>
+<button class="btn btn-contact-call" onclick="contactParticipant(${Number(r.id)},'call')" ${String(r.phone||'').trim()?'':'disabled'}>Appel</button>
+</div></td>${role==='ADMIN'?'<td><button class="btn ghost" onclick="editParticipant('+r.id+')">Modifier</button>'+participantStatusButton(r)+'</td>':''}</tr>`).join('')}</table></div>`}
+function participantStatusButton(r) {
+    const active = String(r.status || 'ACTIVE').toUpperCase() === 'ACTIVE';
+    const next = active ? 'INACTIVE' : 'ACTIVE';
+    const label = active ? 'Désactiver' : 'Réactiver';
+    return '<button class="btn ghost" data-participant-id="' + Number(r.id) + '" data-next-status="' + next + '" onclick="setParticipantStatus(Number(this.dataset.participantId), this.dataset.nextStatus)">' + label + '</button>';
+}
+
+async function setParticipantStatus(id, status) {
+    const question = status === 'INACTIVE'
+        ? 'Confirmer la désactivation ? Les données historiques seront conservées.'
+        : 'Confirmer la réactivation du participant ?';
+    if (!confirm(question)) return;
+    try {
+        await api('/participants/' + id + '/status', {
+            method: 'PATCH',
+            body: JSON.stringify({status: status})
+        });
+        toast(status === 'INACTIVE' ? 'Participant désactivé.' : 'Participant réactivé.');
+        await participants();
+    } catch (e) {
+        toast(e.message || 'Erreur lors du changement de statut.');
+    }
+}
+
+function filterP(){let q=$('#ps').value.toLowerCase();document.querySelectorAll('.table tr').forEach((tr,i)=>{if(i)tr.style.display=tr.innerText.toLowerCase().includes(q)?'':'none'})}
+
+function editParticipant(id){
+ const p=cache.participants.find(r=>String(r.id)===String(id));
+ if(!p){toast('Participant introuvable');return;}
+ showModal(`<div class="modal-head"><h2>Modifier participant</h2><button class="btn ghost" onclick="closeModal()">×</button></div><form id="editParticipantForm" class="form-grid">
+ <div><label>Prénom</label><input name="first_name" value="${esc(p.first_name||'')}" required></div>
+ <div><label>Nom</label><input name="last_name" value="${esc(p.last_name||'')}" required></div>
+ <div><label>Téléphone</label><input name="phone" value="${esc(p.phone||'')}"></div>
+ <div><label>WhatsApp</label><input name="whatsapp" value="${esc(p.whatsapp||'')}"></div>
+ <div><label>Email</label><input name="email" type="email" value="${esc(p.email||'')}"></div>
+ <div><label>Commune</label><input name="commune" value="${esc(p.commune||'')}"></div>
+ <button type="submit" class="btn primary" style="margin-top:18px">Enregistrer les modifications</button>
+ </form>`);
+ $('#editParticipantForm').onsubmit=async e=>{
+  e.preventDefault();
+  const payload=Object.fromEntries(new FormData(e.target));
+  try{
+   await api('/participants/'+id,{method:'PUT',body:JSON.stringify(payload)});
+   closeModal();
+   toast('Informations du participant mises à jour');
+   await participants();
+  }catch(err){toast(err.message)}
+ };
+}
+
+function newParticipant(){showModal(`<div class="modal-head"><h2>Nouveau participant</h2><button class="btn ghost" onclick="closeModal()">×</button></div><form id="pf"><div class="form-grid"><div><label>Prénom</label><input name="first_name" required></div><div><label>Nom</label><input name="last_name" required></div><div><label>Téléphone</label><input name="phone"></div><div><label>WhatsApp</label><input name="whatsapp"></div><div><label>Email</label><input name="email" type="email"></div><div><label>Commune</label><input name="commune"></div></div><button class="btn primary" style="margin-top:18px">Créer</button></form>`);$('#pf').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));try{await api('/participants',{method:'POST',body:JSON.stringify(o)});closeModal();toast('Participant créé');participants()}catch(e){toast(e.message)}}}
+async function formations(){let rows=await api('/formations');cache.formations=rows;$('#content').innerHTML=header('Formations','Catalogue des formations SCA')+`<div class="toolbar"><span></span><button class="btn primary" onclick="newFormation()">+ Formation</button></div><div class="table-wrap"><table class="table"><tr><th>Code</th><th>Formation</th><th>Catégorie</th><th>Durée</th><th>Statut</th></tr>${rows.map(r=>`<tr><td>${esc(r.code)}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${esc(r.duration)}</td><td><span class="badge ok">${esc(r.status)}</span></td></tr>`).join('')}</table></div>`}
+function newFormation(){showModal(`<div class="modal-head"><h2>Nouvelle formation</h2><button class="btn ghost" onclick="closeModal()">×</button></div><form id="ff"><label>Nom</label><input name="name" required><label>Description</label><textarea name="description"></textarea><div class="form-grid"><div><label>Catégorie</label><input name="category"></div><div><label>Durée</label><input name="duration" placeholder="3 jours"></div></div><button class="btn primary" style="margin-top:18px">Créer</button></form>`);$('#ff').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));try{await api('/formations',{method:'POST',body:JSON.stringify(o)});closeModal();toast('Formation créée');formations()}catch(e){toast(e.message)}}}
+/* SCA_PASS_SESSION_LIFECYCLE_FRONTEND_V4 */
+async function sessions(){
+  let rows=await api('/sessions');
+  cache.sessions=rows;
+  let fs=await api('/formations');
+  cache.formations=fs;
+  const body=(Array.isArray(rows)?rows:[]).map(r=>{
+    const status=String(r.status||'').toUpperCase();
+    const badge=status==='OUVERTE'?'ok':(status==='TERMINEE'?'warn':'bad');
+    const action=status==='ANNULEE'?'':`<button class="btn ghost" onclick="openSessionExtension(${Number(r.id)})">Prolonger</button>`;
+    return `<tr>
+      <td>${esc(r.session_code||'')}</td>
+      <td>${esc(r.formation_name||'')}</td>
+      <td>${esc(r.name||'')}</td>
+      <td>${esc(r.start_date||'')} → ${esc(r.end_date||'')}</td>
+      <td>${esc(r.registration_deadline||r.start_date||'')}</td>
+      <td>${esc(r.location||'')}</td>
+      <td><span class="badge ${badge}">${esc(status)}</span></td>
+      <td>${action}</td>
+    </tr>`;
+  }).join('');
+  $('#content').innerHTML=header('Sessions','Promotions et sessions de formation')+
+    '<div class="toolbar"><span></span><button class="btn primary" onclick="newSession()">+ Session</button></div>'+
+    '<div class="table-wrap"><table><tr><th>Code</th><th>Formation</th><th>Session</th><th>Dates</th><th>Date limite inscription</th><th>Lieu</th><th>Statut</th><th>Action</th></tr>'+
+    body+'</table></div>';
+}
+
+function newSession(){
+  let opts=(cache.formations||[]).map(f=>`<option value="${f.id}">${esc(f.name)}</option>`).join('');
+  showModal('<div class="modal-head"><h2>Nouvelle session</h2><button class="btn ghost" onclick="closeModal()">×</button></div>'+
+    '<form id="sf"><label>Formation</label><select name="formation_id" required>'+opts+'</select>'+
+    '<label>Nom</label><input name="name" required>'+
+    '<div class="form-grid"><div><label>Date début</label><input type="date" name="start_date" required></div>'+
+    '<div><label>Date fin</label><input type="date" name="end_date" required></div>'+
+    '<div><label>Date limite d’inscription</label><input type="date" name="registration_deadline"><small class="muted">Laisser vide pour utiliser la date de début.</small></div>'+
+    '<div><label>Heure début</label><input type="time" name="start_time"></div>'+
+    '<div><label>Heure fin</label><input type="time" name="end_time"></div>'+
+    '<div><label>Lieu</label><input name="location"></div>'+
+    '<div><label>Capacité</label><input name="capacity" type="number" min="1" value="30" required></div></div>'+
+    '<button class="btn primary" style="margin-top:18px">Créer</button></form>');
+  $('#sf').onsubmit=async e=>{
+    e.preventDefault();
+    let o=Object.fromEntries(new FormData(e.target));
+    o.formation_id=Number(o.formation_id);
+    o.capacity=Number(o.capacity);
+    try{
+      await api('/sessions',{method:'POST',body:JSON.stringify(o)});
+      closeModal();
+      toast('Session créée');
+      await sessions();
+    }catch(err){toast(err.message||'Erreur lors de la création de la session');}
+  };
+}
+
+function openSessionExtension(id){
+  const r=(cache.sessions||[]).find(x=>Number(x.id)===Number(id));
+  if(!r){toast('Session introuvable');return;}
+  if(String(r.status||'').toUpperCase()==='ANNULEE'){
+    toast('Une session annulée ne peut pas être prolongée');
+    return;
+  }
+  const oldEnd=r.end_date||'';
+  const oldDeadline=r.registration_deadline||r.start_date||'';
+  showModal('<div class="modal-head"><h2>Prolonger la session</h2><button class="btn ghost" onclick="closeModal()">×</button></div>'+
+    `<p class="muted">${esc(r.name||'')} · ${esc(r.session_code||'')}</p>`+
+    '<p class="muted">La prolongation est réservée à ADMIN. Au moins une nouvelle date doit être renseignée; les dates existantes ne peuvent pas être réduites.</p>'+
+    '<form id="sessionExtensionForm"><div class="form-grid">'+
+    `<div><label>Nouvelle date de fin</label><input type="date" name="end_date" value="${esc(oldEnd)}" min="${esc(oldEnd)}" required></div>`+
+    `<div><label>Nouvelle date limite d’inscription</label><input type="date" name="registration_deadline" value="${esc(oldDeadline)}" min="${esc(oldDeadline)}" required></div>`+
+    '<div style="grid-column:1/-1"><label>Motif de prolongation</label><textarea name="reason" minlength="5" required placeholder="Indiquez la raison de la prolongation (5 caractères minimum)"></textarea></div>'+
+    '</div><button class="btn primary" style="margin-top:18px">Enregistrer la prolongation</button></form>');
+  $('#sessionExtensionForm').onsubmit=async e=>{
+    e.preventDefault();
+    const form=e.target;
+    const payload=Object.fromEntries(new FormData(form));
+    payload.reason=String(payload.reason||'').trim();
+    if(payload.reason.length<5){toast('Le motif doit contenir au moins 5 caractères');return;}
+    try{
+      await api('/sessions/'+Number(id)+'/prolongation',{method:'PATCH',body:JSON.stringify(payload)});
+      closeModal();
+      toast('Session prolongée avec succès');
+      await sessions();
+    }catch(err){toast(err.message||'Erreur lors de la prolongation');}
+  };
+}
+
+async function inscriptions(){let rows=await api('/inscriptions');cache.inscriptions=rows;let ps=await api('/participants'), ss=await api('/sessions');cache.participants=ps;cache.sessions=ss;$('#content').innerHTML=header('Inscriptions','Validation et émission des SCA PASS')+`<div class="toolbar"><span></span><button class="btn primary" onclick="newInscription()">+ Inscription</button></div><div class="table-wrap"><table class="table"><tr><th>N°</th><th>Participant</th><th>Formation</th><th>Statut inscription</th><th>Montant dû</th><th>Montant payé</th><th>Solde restant</th><th>Statut paiement</th><th>PASS</th><th>Action</th></tr>${rows.map(r=>`<tr><td>${esc(r.registration_code)}</td><td>${esc(r.first_name+' '+r.last_name)}</td><td>${esc(r.formation_name)} — ${esc(r.session_name)}</td><td><span class="badge ${r.registration_status==='VALIDEE'?'ok':'warn'}">${esc(r.registration_status)}</span></td><td>${Number(r.amount_due||0).toLocaleString('fr-FR')}</td><td>${Number(r.amount_paid||0).toLocaleString('fr-FR')}</td><td>${Math.max(0,Number(r.amount_due||0)-Number(r.amount_paid||0)).toLocaleString('fr-FR')}</td><td><span class="badge ${(r.payment_status==='GRATUIT'||r.payment_status==='PAYE')?'ok':'warn'}">${esc(({PAYE:'PAYÉ',NON_PAYE:'NON PAYÉ',PARTIEL:'PARTIEL',GRATUIT:'GRATUIT'}[r.payment_status]||r.payment_status||'NON PAYÉ'))}</span></td><td>${r.pass_code?esc(r.pass_code):'—'}</td><td><button class="btn btn-payment" onclick="managePayments(${r.id})">Paiements</button> ${r.registration_status==='EN_ATTENTE'?`<button class="btn accent" onclick="validateIns(${r.id})">Valider</button>`:r.pass_code?`<button class="btn btn-pass" onclick="showPass(${r.id})">Voir PASS</button>`:''}</td></tr>`).join('')}</table></div>`}
+async function newInscription(){let ps=cache.participants||await api('/participants'),ss=cache.sessions||await api('/sessions');showModal(`<div class="modal-head"><h2>Nouvelle inscription</h2><button class="btn ghost" onclick="closeModal()">×</button></div><form id="if"><label>Participant</label><select name="participant_id">${ps.map(p=>`<option value="${p.id}">${esc(p.first_name+' '+p.last_name)} — ${esc(p.participant_code)}</option>`).join('')}</select><label>Session</label><select name="session_id">${ss.map(s=>`<option value="${s.id}">${esc(s.formation_name)} — ${esc(s.name)}</option>`).join('')}</select><div class="form-grid"><div><label>Montant dû</label><input name="amount_due" type="number" value="0"></div></div><label>Note</label><textarea name="notes"></textarea><button class="btn primary" style="margin-top:18px">Créer</button></form>`);$('#if').onsubmit=async e=>{e.preventDefault();let o=Object.fromEntries(new FormData(e.target));o.participant_id=+o.participant_id;o.session_id=+o.session_id;o.amount_due=+o.amount_due;o.amount_paid=0;try{await api('/inscriptions',{method:'POST',body:JSON.stringify(o)});closeModal();toast('Inscription créée');inscriptions()}catch(e){toast(e.message)}}}
+async function managePayments(id){
+  try{
+    const [rows,insRows]=await Promise.all([api('/inscriptions/'+id+'/payments'),api('/inscriptions')]);
+    const ins=insRows.find(x=>x.id===id);
+    if(!ins) throw Error('Inscription introuvable');
+    const due=Number(ins.amount_due||0), paid=Number(ins.amount_paid||0), balance=Math.max(0,due-paid);
+    const history=rows.length?`<div class="table-wrap"><table class="table"><tr><th>Date</th><th>Montant</th><th>Méthode</th><th>Référence</th><th>Reçu par</th></tr>${rows.map(p=>`<tr><td>${esc(new Date(p.payment_date).toLocaleString('fr-FR', {
+  day:'2-digit', month:'2-digit', year:'numeric',
+  hour:'2-digit', minute:'2-digit'
+}))}</td><td>${Number(p.amount).toLocaleString('fr-FR')}</td><td>${esc(p.payment_method)}</td><td>${esc(p.reference||'—')}</td><td>${esc(p.received_by_name||'—')}</td></tr>`).join('')}</table></div>`:'<p class="muted">Aucun paiement enregistré dans l’historique.</p>';
+    showModal(`<div class="modal-head"><h2>Suivi des paiements</h2><button class="btn ghost" onclick="closeModal()">×</button></div><p><b>${esc(ins.first_name+' '+ins.last_name)}</b> — ${esc(ins.registration_code)}</p><div class="grid" style="grid-template-columns:repeat(3,1fr);gap:8px"><div class="card">Dû <b>${due.toLocaleString('fr-FR')}</b></div><div class="card">Payé <b>${paid.toLocaleString('fr-FR')}</b></div><div class="card">Solde <b>${balance.toLocaleString('fr-FR')}</b></div></div><h3>Historique</h3>${history}${balance>0?`<h3>Enregistrer un versement</h3><form id="payform"><label>Montant du versement</label><input name="amount" type="number" min="1" max="${balance}" step="0.01" required><div class="form-grid"><div><label>Méthode</label><select name="payment_method"><option value="CASH">Espèces</option><option value="MONCASH">MonCash</option><option value="NATCASH">NatCash</option><option value="VIREMENT">Virement</option><option value="AUTRE">Autre</option></select></div><div><label>Référence</label><input name="reference" placeholder="Optionnel"></div></div><label>Note</label><textarea name="notes"></textarea><button class="btn primary" style="margin-top:14px">Enregistrer le paiement</button></form>`:'<p class="badge ok">Solde réglé</p>'}`);
+    const form=document.getElementById('payform');
+    if(form) form.onsubmit=async e=>{
+      e.preventDefault();
+      const data=Object.fromEntries(new FormData(form));
+      data.inscription_id=id; data.amount=Number(data.amount);
+      try{
+        await api('/payments',{method:'POST',body:JSON.stringify(data)});
+        toast('Paiement enregistré'); closeModal(); inscriptions();
+      }catch(err){toast(err.message)}
+    };
+  }catch(e){toast(e.message)}
+}
+async function validateIns(id){try{await api('/inscriptions/'+id+'/validate',{method:'PATCH'});toast('Inscription validée — PASS généré');inscriptions()}catch(e){toast(e.message)}}
+
+async function sharePassDirect(id, channel) {
+    let popup = null;
+
+    // Open synchronously from the click to avoid Android popup blocking.
+    if (channel === 'whatsapp') {
+        popup = window.open('about:blank', '_blank');
+        if (!popup) {
+            toast('Autorisez la fenêtre de partage WhatsApp.');
+            return;
+        }
+        try { popup.opener = null; } catch (_) {}
+    }
+
+    try {
+        const response = await fetch(
+            '/api/v1/inscriptions/' + encodeURIComponent(id) + '/share',
+            {
+                method: 'GET',
+                headers: { Authorization: 'Bearer ' + token }
+            }
+        );
+
+        const payload = await response.json().catch(() => ({}));
+
+        if (!response.ok) {
+            throw new Error(payload.detail || 'Impossible de préparer le partage du PASS.');
+        }
+
+        const info = payload.data || payload;
+        const publicUrl = String(info.public_url || '').trim();
+
+        if (!publicUrl) {
+            throw new Error('Lien public du PASS indisponible.');
+        }
+
+        const name = String(info.participant_name || 'Participant').trim();
+
+        const message = `Bonjour ${name},
+
+Votre PASS officiel Sther Création Academy est disponible.
+
+Code du PASS : ${info.pass_code || ''}
+Formation : ${info.formation_name || ''}
+Session : ${info.session_name || ''}
+
+Consultez votre PASS et présentez son QR Code à l'accueil :
+${publicUrl}
+
+Cordialement,
+Sther Création Academy`;
+
+        if (channel === 'whatsapp') {
+            let number = String(info.whatsapp || info.phone || '')
+                .replace(/\D/g, '');
+
+            if (number.startsWith('00')) number = number.slice(2);
+            if (number.length === 8) number = '509' + number;
+
+            if (number.length < 8 || number.length > 15) {
+                throw new Error('Numéro WhatsApp indisponible ou invalide.');
+            }
+
+            popup.location.href =
+                'https://wa.me/' + number + '?text=' +
+                encodeURIComponent(message);
+            return;
+        }
+
+        if (channel === 'email') {
+            const email = String(info.email || '').trim();
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                throw new Error('Adresse e-mail indisponible ou invalide.');
+            }
+
+            const subject = 'Votre SCA PASS - Sther Création Academy';
+            const recipient = encodeURIComponent(email).replace(/%40/gi, '@');
+
+            window.location.href =
+                'mailto:' + recipient +
+                '?subject=' + encodeURIComponent(subject) +
+                '&body=' + encodeURIComponent(message);
+            return;
+        }
+
+        throw new Error('Canal de partage non reconnu.');
+
+    } catch (error) {
+        if (popup && !popup.closed) popup.close();
+        toast(error.message || 'Erreur lors du partage du PASS.');
+    }
+}
+
+async function showPass(id){
+  try{
+    cache.inscriptions = await api('/inscriptions');
+    const r = cache.inscriptions.find(x => x.id == id);
+    if(!r) throw new Error("PASS introuvable");
+
+    showModal(`
+      <div class="modal-head">
+        <h2>Votre SCA PASS</h2>
+        <button class="btn ghost" onclick="closeModal()">×</button>
+      </div>
+      <div class="pass" style="max-width:420px;margin:12px auto;background:#fff;border:1px solid #E5E7EB;border-radius:18px;overflow:hidden;box-shadow:0 4px 14px rgba(20,35,65,.08);font-family:Arial,sans-serif;color:#1B1464">
+        <div style="background:#1B1464;padding:22px 18px;text-align:center;color:white">
+          <img src="/static/sca_logo_pass_reduit_transparent.png" alt="Sther Création" style="width:190px;max-width:80%;height:auto;display:block;margin:0 auto 8px;background:#fff;padding:8px 12px;border-radius:8px;box-sizing:border-box">
+          <div style="font-size:11px;letter-spacing:3px;color:#F77807;font-weight:bold">ACADEMY</div>
+          <div style="font-size:23px;font-weight:800;margin-top:7px">SCA PASS</div>
+          <div style="font-size:11px;color:#dbe3f0;margin-top:5px">CARTE OFFICIELLE DU PARTICIPANT</div>
+        </div>
+        <div style="padding:22px 20px;text-align:center">
+          <div style="font-size:11px;color:#687386;letter-spacing:1.5px;font-weight:bold">TITULAIRE DU PASS</div>
+          <h2 style="font-size:23px;margin:8px 0 18px;color:#1B1464">${esc(r.first_name+" "+r.last_name)}</h2>
+          <div style="background:#f4f6fa;border-radius:12px;padding:13px;text-align:left;margin-bottom:12px">
+            <div style="font-size:10px;color:#687386;font-weight:bold">FORMATION</div>
+            <div style="font-size:14px;font-weight:700;margin:5px 0 12px">${esc(r.formation_name)}</div>
+            <div style="font-size:10px;color:#687386;font-weight:bold">SESSION</div>
+            <div style="font-size:14px;font-weight:700;margin-top:5px">${esc(r.session_name)}</div>
+          </div>
+          <div style="font-size:10px;color:#687386;font-weight:bold;letter-spacing:1px;margin-top:16px">CODE D'IDENTIFICATION</div>
+          <div style="font-size:16px;font-weight:800;letter-spacing:1px;color:#F77807;margin:7px 0 15px">${esc(r.pass_code)}</div>
+          <div style="display:inline-block;background:white;border:1px solid #e5e7eb;border-radius:14px;padding:12px;width:180px;box-sizing:border-box">
+            <img id="passqr" alt="QR Code du participant" style="width:100%;height:auto;display:block">
+          </div>
+          <div style="font-size:11px;color:#687386;margin-top:12px">Présentez ce QR Code à l'accueil pour votre check-in.</div>
+        </div>
+        <div style="background:#F77807;color:#1B1464;text-align:center;padding:12px;font-size:11px;font-weight:800;letter-spacing:1px">APPRENDRE · CRÉER · ENTREPRENDRE</div>
+      </div>
+      <div class="pass-actions" style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0">
+        <button type="button" onclick="downloadPass()" style="padding:11px 16px;background:#1B1464;color:white;border:0;border-radius:9px;font-weight:700">Télécharger PNG</button>
+        ${role==='ADMIN'?'<button type="button" onclick="sharePass()" style="padding:11px 16px;background:#16A34A;color:white;border:0;border-radius:9px;font-weight:700">Partager PASS</button>':''}${role==='ADMIN'?'<button type="button" onclick="sharePassDirect('+r.id+', &quot;whatsapp&quot;)" style="padding:11px 16px;background:#168A55;color:white;border:0;border-radius:9px;font-weight:700">WhatsApp direct</button><button type="button" onclick="sharePassDirect('+r.id+', &quot;email&quot;)" style="padding:11px 16px;background:#2563A6;color:white;border:0;border-radius:9px;font-weight:700">E-mail direct</button>':''}<button type="button" onclick="printPass()" style="padding:11px 16px;background:#F77807;color:#1B1464;border:0;border-radius:9px;font-weight:700">Imprimer / PDF</button>
+      </div>
+    `);
+
+    const q = await fetch('/api/v1/passes/'+id+'/qr.png?='+Date.now(), {
+      headers:{Authorization:'Bearer '+token}
+    });
+    if(!q.ok) throw new Error("Impossible de charger le QR Code");
+    document.getElementById('passqr').src = URL.createObjectURL(await q.blob());
+  }catch(e){
+    toast(e.message);
+  }
+}
+
+async function downloadPass() {
+  let clone;
+
+    try {
+        const card = document.querySelector("#modal .pass");
+
+            if (!card) throw new Error("PASS introuvable.");
+
+                if (!window.htmlToImage ||
+                        typeof window.htmlToImage.toPng !== "function") {
+                              throw new Error("Bibliothèque PNG non chargée.");
+                                  }
+
+                                      clone = card.cloneNode(true);
+
+                                          Object.assign(clone.style, {
+                                                width: "420px",
+                                                      maxWidth: "none",
+                                                            margin: "0",
+                                                                  zoom: "1",
+                                                                        transform: "none",
+                                                                              position: "fixed",
+                                                                                    left: "0px", zIndex: "-1", pointerEvents: "none",
+                                                                                          top: "0",
+                                                                                                boxSizing: "border-box"
+                                                                                                    });
+
+                                                                                                        document.body.appendChild(clone);
+
+                                                                                                            await document.fonts.ready;
+
+                                                                                                                const images = Array.from(clone.querySelectorAll("img"));
+
+                                                                                                                    await Promise.all(images.map(async img => {
+                                                                                                                          if (!img.complete) {
+                                                                                                                                  await new Promise((resolve, reject) => {
+                                                                                                                                            img.addEventListener("load", resolve, { once: true });
+                                                                                                                                                      img.addEventListener("error", reject, { once: true });
+                                                                                                                                                              });
+                                                                                                                                                                    }
+
+                                                                                                                                                                          if (!img.naturalWidth) {
+                                                                                                                                                                                  throw new Error("Logo ou QR Code non chargé.");
+                                                                                                                                                                                        }
+
+                                                                                                                                                                                              if (img.decode) await img.decode();
+                                                                                                                                                                                                  }));
+
+                                                                                                                                                                                                      const dataUrl = await window.htmlToImage.toPng(clone, {
+                                                                                                                                                                                                            pixelRatio: 2,
+                                                                                                                                                                                                                  cacheBust: false,
+                                                                                                                                                                                                                        backgroundColor: "#ffffff"
+                                                                                                                                                                                                                            });
+
+                                                                                                                                                                                                                                const link = document.createElement("a");
+                                                                                                                                                                                                                                    link.download = "SCA-PASS-" +
+                                                                                                                                                                                                                                          new Date().toISOString().slice(0, 10) + ".png";
+                                                                                                                                                                                                                                              link.href = dataUrl;
+                                                                                                                                                                                                                                                  link.click();
+
+                                                                                                                                                                                                                                                      toast("PASS téléchargé en PNG !");
+                                                                                                                                                                                                                                                        } catch (error) {
+                                                                                                                                                                                                                                                            toast(error.message || "Erreur lors de l'exportation PNG.");
+                                                                                                                                                                                                                                                              } finally {
+                                                                                                                                                                                                                                                                  if (clone) clone.remove();
+                                                                                                                                                                                                                                                                    }
+                                                                                                                                                                                                                                                                    }
+
+
+async function sharePass(){
+ let clone;
+ try{
+  const card=document.querySelector("#modal .pass");
+  if(!card)throw new Error("PASS introuvable.");
+  if(!window.htmlToImage||typeof window.htmlToImage.toPng!=="function")
+   throw new Error("Bibliothèque PNG non chargée.");
+
+  clone=card.cloneNode(true);
+  Object.assign(clone.style,{
+   width:"420px",maxWidth:"none",margin:"0",
+   zoom:"1",transform:"none",position:"fixed",
+   left:"0px",top:"0px",zIndex:"-1",
+   pointerEvents:"none",visibility:"visible",
+   backgroundColor:"#ffffff"
+  });
+  document.body.appendChild(clone);
+
+  const images=Array.from(clone.querySelectorAll("img"));
+  await Promise.all(images.map(async img=>{
+   if(!img.complete){
+    await new Promise((resolve,reject)=>{
+     img.addEventListener("load",resolve,{once:true});
+     img.addEventListener("error",reject,{once:true});
+    });
+   }
+   if(!img.naturalWidth)
+    throw new Error("Logo ou QR Code non chargé.");
+   if(img.decode)await img.decode();
+  }));
+
+  const dataUrl=await window.htmlToImage.toPng(clone,{
+   pixelRatio:2,
+   cacheBust:false,
+   backgroundColor:"#ffffff"
+  });
+
+  const blob=await (await fetch(dataUrl)).blob();
+  const filename="SCA-PASS-"+new Date().toISOString().slice(0,10)+".png";
+  const file=new File([blob],filename,{type:"image/png"});
+
+  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({
+    title:"SCA PASS",
+    text:"Voici votre PASS SCA. Présentez le QR Code à l'accueil.",
+    files:[file]
+   });
+   toast("Partage effectué.");
+  }else{
+   const url=URL.createObjectURL(blob);
+   const link=document.createElement("a");
+   link.href=url;
+   link.download=filename;
+   link.click();
+   setTimeout(()=>URL.revokeObjectURL(url),1500);
+   toast("Partage non disponible. PASS téléchargé en PNG.");
+  }
+ }catch(error){
+  if(error&&error.name==="AbortError")return;
+  toast(error.message||"Erreur lors du partage du PASS.");
+ }finally{
+  if(clone)clone.remove();
+ }
+}
+
+function passWrap(ctx,value,maxWidth,lineHeight,x,y){let line="";String(value||"").split(/\s+/).forEach(word=>{const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,y);line=word;y+=lineHeight}else line=test});if(line)ctx.fillText(line,x,y)}function printPass() {
+    const card = document.querySelector("#modal .pass");
+    if (!card) {
+        toast("PASS introuvable pour l'impression.");
+        return;
+    }
+
+    document.getElementById("sca-pass-print-style")?.remove();
+
+    const st = document.createElement("style");
+    st.id = "sca-pass-print-style";
+    st.textContent = `
+        @page {
+            size: A4 portrait;
+            margin: 0;
+        }
+
+        @media print {
+            html, body {
+                width: 210mm !important;
+                min-height: 297mm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: #fff !important;
+            }
+
+            body > *:not(#modal) {
+                display: none !important;
+            }
+
+            #modal {
+        display: block !important;
+        position: static !important;
+        inset: auto !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #fff !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+    }
+
+            #modal, #modal * {
+                visibility: visible !important;
+            }
+
+            #modal .modal-card {
+        display: flex !important;
+        position: static !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        align-items: center !important;
+        justify-content: center !important;
+        overflow: hidden !important;
+        background: transparent !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+            #modal .modal-head,
+            #modal .pass-actions {
+                display: none !important;
+            }
+
+            #modal .pass {
+    display: grid !important;
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: 145mm !important;
+    max-width: 145mm !important;
+    height: 230mm !important;
+    min-height: 230mm !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    box-shadow: none !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+}
+        }
+    `;
+
+    document.head.appendChild(st);
+    window.addEventListener("afterprint", () => st.remove(), { once: true });
+    window.print();
+}
+async function checkin(){let ss=await api('/sessions');cache.sessions=ss;$('#content').innerHTML=header('Check-in','Scanner et enregistrer les présences')+`<div class="card check-card"><h2>SCA PASS — CHECK-IN</h2><p class="muted">Le navigateur peut scanner automatiquement si BarcodeDetector est disponible. Sinon, saisissez le token du QR.</p><select id="cis" style="max-width:520px">${ss.map(s=>`<option value="${s.id}">${esc(s.formation_name)} — ${esc(s.name)}</option>`).join('')}</select><div style="max-width:520px;margin:18px auto"><input id="qrt" class="scanner-input" placeholder="Token QR" autofocus></div><button class="btn accent" onclick="doCheckin()">SCANNER / VALIDER</button><div id="checkresult" style="margin-top:24px"></div></div>`}
+async function doCheckin(){let token=$('#qrt').value.trim(),sid=+$('#cis').value;if(!token)return toast('Token QR requis');try{let v=await api('/passes/verify',{method:'POST',body:JSON.stringify({qr_token:token})});$('#checkresult').innerHTML=`<div class="card"><h2>${esc(v.first_name+' '+v.last_name)}</h2><p>${esc(v.session_name)}</p><button class="btn accent" onclick="confirmCheckin('${esc(token)}',${sid})">CONFIRMER LA PRÉSENCE</button></div>`}catch(e){toast(e.message)}}
+async function confirmCheckin(t,sid){try{let d=await api('/check-ins',{method:'POST',body:JSON.stringify({qr_token:t,session_id:sid})});$('#checkresult').innerHTML=`<div class="success">✓ Présence enregistrée</div><p>${esc(d.first_name+' '+d.last_name)} — ${esc(d.checkin_time)}</p>`;$('#qrt').value='';}catch(e){toast(e.message)}}
+async function attendances(){let ss=await api('/sessions');cache.sessions=ss;$('#content').innerHTML=header('Présences','Historique des check-ins')+`<div class="toolbar"><select id="as" onchange="loadAtt()">${ss.map(s=>`<option value="${s.id}">${esc(s.formation_name)} — ${esc(s.name)}</option>`).join('')}</select><button type="button" class="btn primary" onclick="printAttendanceSheet()">Générer la fiche de présence</button></div><div id="att"></div>`;loadAtt()}
+
+async function printAttendanceSheet(){
+ const sid=$('#as')?.value;
+ if(!sid){toast('Veuillez sélectionner une session.');return;}
+
+ const win=window.open('','_blank');
+ if(!win){toast('Autorisez les fenêtres pop-up pour générer la fiche.');return;}
+
+ win.document.write('<!doctype html><html><body style="font-family:Arial;padding:30px">Préparation de la fiche de présence...</body></html>');
+
+ try{
+  const [sessions,inscriptions,participants]=await Promise.all([
+   api('/sessions'),
+   api('/inscriptions'),
+   api('/participants')
+  ]);
+
+  const session=sessions.find(x=>String(x.id)===String(sid));
+  if(!session)throw new Error('Session introuvable.');
+
+  const rows=inscriptions.filter(x=>String(x.session_id)===String(sid));
+  const people=new Map(participants.map(x=>[String(x.id),x]));
+
+  rows.sort((a,b)=>
+   String(a.last_name||'').localeCompare(String(b.last_name||''),'fr')
+  );
+
+  const tr=rows.map((r,i)=>{
+   const person=people.get(String(r.participant_id))||{};
+   const name=[r.first_name,r.last_name].filter(Boolean).join(' ');
+   return `<tr>
+    <td class="center">${i+1}</td>
+    <td>${esc(r.participant_code||'—')}</td>
+    <td>${esc(name||'—')}</td>
+    <td>${esc(person.phone||'—')}</td>
+    <td class="signature"></td>
+   </tr>`;
+  }).join('');
+
+  const logo=window.location.origin+'/static/sca_logo_pass_reduit_transparent.png';
+  const date=session.start_date||'À compléter';
+  const formation=session.formation_name||'Formation Sther Création Academy';
+  const location=session.location||'';
+  const issued=new Date().toLocaleDateString('fr-FR');
+
+  const html=`<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fiche de présence — ${esc(session.name)}</title>
+<style>
+@page { size:A4 portrait; margin:12mm 11mm 14mm; }
+*{box-sizing:border-box}
+body{font-family:Arial,Helvetica,sans-serif;color:#17213b;margin:0;font-size:11px}
+.header{display:flex;align-items:center;gap:18px;border-bottom:3px solid #f47700;padding-bottom:12px}
+.logo{width:185px;max-height:52px;object-fit:contain}
+.brand{flex:1;text-align:right}
+.brand h1{font-size:18px;margin:0 0 5px;color:#171b54}
+.brand p{font-size:10px;margin:0;color:#596174;letter-spacing:1px}
+h2{text-align:center;font-size:17px;letter-spacing:1px;margin:19px 0 14px;color:#171b54}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;border:1px solid #d9deea;border-radius:5px;padding:12px;margin-bottom:16px}
+.meta div{line-height:1.6}
+.meta strong{color:#171b54}
+.count{margin:0 0 8px;text-align:right;color:#596174;font-size:10px}
+table{width:100%;border-collapse:collapse;table-layout:fixed}
+thead{display:table-header-group}
+th{background:#171b54;color:white;padding:10px 6px;text-align:left;font-size:10px}
+td{border:1px solid #cbd1de;padding:7px 6px;height:17mm;vertical-align:middle}
+th:nth-child(1),td:nth-child(1){width:7%;text-align:center}
+th:nth-child(2),td:nth-child(2){width:20%}
+th:nth-child(3),td:nth-child(3){width:27%}
+th:nth-child(4),td:nth-child(4){width:17%}
+th:nth-child(5),td:nth-child(5){width:29%}
+.signature{height:17mm}
+.center{text-align:center}
+.footer{display:flex;justify-content:space-between;gap:15px;margin-top:24px;padding-top:10px;border-top:1px solid #cbd1de;font-size:10px}
+.sign{margin-top:28px;width:45%;text-align:center}
+.sign span{display:block;border-top:1px solid #333;padding-top:7px;margin-top:35px}
+.no-print{margin-bottom:15px;text-align:right}
+button{background:#171b54;color:white;border:0;border-radius:5px;padding:10px 18px;font-weight:bold}
+tr{break-inside:avoid}
+@media print{.no-print{display:none}}
+</style>
+</head>
+<body>
+<div class="no-print"><button onclick="window.print()">Imprimer la fiche</button></div>
+<header class="header">
+<div style="display:flex;flex-direction:column;align-items:center;gap:2px">
+<img class="logo" src="${logo}" alt="Logo Sther Création">
+<div style="font-size:11px;font-weight:800;letter-spacing:4px;color:#f47700">ACADEMY</div>
+</div>
+<div class="brand">
+<p>SCA PASS · DOCUMENT ADMINISTRATIF</p>
+</div>
+</header>
+<h2>FEUILLE DE PRÉSENCE</h2>
+<section class="meta">
+<div><strong>Formation :</strong> ${esc(formation)}</div>
+<div><strong>Session :</strong> ${esc(session.name)}</div>
+<div><strong>Date :</strong> ${esc(date)}</div>
+<div><strong>Lieu :</strong> ${esc(location||'À compléter')}</div>
+</section>
+<p class="count">Nombre de participants inscrits : ${rows.length}</p>
+<table>
+<thead><tr>
+<th>N°</th><th>Code participant</th><th>Nom complet</th>
+<th>Téléphone</th><th>Signature</th>
+</tr></thead>
+<tbody>${tr||'<tr><td colspan="5" class="center">Aucun participant inscrit à cette session.</td></tr>'}</tbody>
+</table>
+<div class="footer">
+<div>SCA PASS · DOCUMENT ADMINISTRATIF</div>
+<div>Édité le ${issued}</div>
+</div>
+<div class="sign"><span>Signature du responsable</span></div>
+</body></html>`;
+
+  win.document.open();
+  win.document.write(html);
+  win.document.close();
+  win.focus();
+ }catch(e){
+  win.close();
+  toast(e.message||'Erreur lors de la génération.');
+ }
+}
+
+async function loadAtt(){if(!$('#as'))return;let rows=await api('/sessions/'+$('#as').value+'/attendances');$('#att').innerHTML=`<div class="table-wrap"><table class="table"><tr><th>Participant</th><th>Code</th><th>N° inscription</th><th>Date</th><th>Heure</th><th>Statut</th></tr>${rows.map(r=>`<tr><td>${esc(r.first_name+' '+r.last_name)}</td><td>${esc(r.participant_code)}</td><td>${esc(r.registration_code)}</td><td>${esc(r.checkin_date)}</td><td>${esc(r.checkin_time)}</td><td><span class="badge ok">${esc(r.status)}</span></td></tr>`).join('')}</table></div>`}
+boot();
+
+async function reportsPage(){
+ const data=await api('/reports/financial-reconciliation');
+ const summary=data.summary||{};
+ const rows=data.inscriptions||[];
+
+ const money=v=>Number(v||0).toLocaleString('fr-FR',{
+   minimumFractionDigits:0,
+   maximumFractionDigits:2
+ });
+
+ const cards=[
+   ['Montant total dû',money(summary.total_due)+' Gdes'],
+   ['Montant payé déclaré',money(summary.declared_paid)+' Gdes'],
+   ['Transactions enregistrées',money(summary.transactions_total)+' Gdes'],
+   ['Solde déclaré',money(summary.declared_balance)+' Gdes'],
+   ['Écart à justifier',money(summary.total_discrepancies)+' Gdes'],
+   ["Nombre d'anomalies",String(summary.anomalies_count||0)]
+ ].map(([label,value])=>
+   `<div class="card"><div class="muted">${esc(label)}</div><h2>${esc(value)}</h2></div>`
+ ).join('');
+
+ const body=rows.map(r=>{
+   const status=String(r.reconciliation_status||'');
+   const statusText=status==='A_VERIFIER'?'À VÉRIFIER':status;
+   const badge=status==='A_VERIFIER'?'warn':'ok';
+   const name=(`${r.first_name||''} ${r.last_name||''}`).trim()||'—';
+
+   return `<tr>
+     <td>${esc(r.registration_code||'')}</td>
+     <td>${esc(name)}</td>
+     <td>${esc(money(r.amount_due))}</td>
+     <td>${esc(money(r.amount_paid))}</td>
+     <td>${esc(money(r.transactions_total))}</td>
+     <td>${esc(money(r.discrepancy))}</td>
+     <td>${esc(money(r.declared_balance))}</td>
+     <td><span class="badge ${badge}">${esc(statusText)}</span></td>
+   </tr>`;
+ }).join('');
+
+ $('#content').innerHTML=
+   header('Rapports financiers','Réconciliation des inscriptions et transactions')+
+   `<div class="grid">${cards}</div>
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr>
+          <th>Inscription</th><th>Participant</th><th>Dû</th>
+          <th>Payé déclaré</th><th>Transactions</th>
+          <th>Écart</th><th>Solde</th><th>Statut</th>
+        </tr></thead>
+        <tbody>${body||'<tr><td colspan="8">Aucune inscription.</td></tr>'}</tbody>
+      </table>
+    </div>`;
+}
+
+</script></body></html>

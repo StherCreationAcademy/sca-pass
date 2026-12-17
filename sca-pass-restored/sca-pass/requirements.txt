@@ -1,0 +1,5 @@
+fastapi==0.115.12
+uvicorn==0.34.2
+PyJWT==2.10.1
+qrcode==8.2
+Pillow==11.2.1
